@@ -9,6 +9,7 @@ GitHub Pages.
 | Path | What |
 | :--- | :--- |
 | `src/pages/index.astro` | The page: `#top` (header and hero), `#features`, `#install`, `#faq`, `#releases`, then support and footer |
+| `src/pages/sitemap.xml.ts` | `/sitemap.xml`, built from the pages in `src/pages`; `public/robots.txt` points to it |
 | `src/components/` | One component per section, plus the header, wordmark, icons and the Download button |
 | `src/data/content.ts` | The page copy; `short` holds the mobile wording where the design shortens a line |
 | `src/data/site.ts` | Name, title, links, the app repo and the footer disclaimer |
