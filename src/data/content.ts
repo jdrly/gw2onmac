@@ -27,7 +27,7 @@ export const olderMac = { line: '0.1.', macos: '26.0 to 26.4', min: '26.0' };
 
 export const hero = {
   kicker: { text: 'A free, open-source app for Apple Silicon Macs', short: 'Free and open source, for Apple Silicon' },
-  headline: 'Guild Wars 2, at home on your Mac.',
+  headline: 'Guild Wars 2 on Apple Silicon Macs',
   lede: {
     text: "Install and play Guild Wars 2 through Steam or ArenaNet's installer, with Metal graphics and no Rosetta. Your account, your install, no tinkering.",
     short:
