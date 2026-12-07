@@ -38,10 +38,10 @@ export const hero = {
 export const features: { icon: IconName; title: string; text: Copy }[] = [
   {
     icon: 'zap',
-    title: 'Direct3D 11 on Metal',
+    title: 'DirectX 11 on Metal',
     text: {
-      text: 'My custom build of DXMT translates Direct3D 11 to Metal 4, tuned for Guild Wars 2.',
-      short: 'My custom DXMT build translates Direct3D 11 to Metal 4 for Guild Wars 2.',
+      text: 'My custom build of DXMT translates DirectX 11 to Metal 4, tuned for Guild Wars 2.',
+      short: 'My custom DXMT build translates DirectX 11 to Metal 4 for Guild Wars 2.',
     },
   },
   {
