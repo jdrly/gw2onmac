@@ -9,11 +9,11 @@ import { faq, safety } from '../data/content';
 <section id="faq" aria-labelledby="faq-title" class="border-t border-line">
   <div class="mx-auto flex max-w-[1440px] flex-col gap-6 px-5 py-12 md:gap-9 md:px-16 md:py-[72px]">
     <SectionHeading id="faq-title" kicker="Safety" title="Is it safe?" />
-    <ul class="grid gap-6 md:grid-cols-2 md:gap-x-10 md:gap-y-8 lg:grid-cols-3">
+    <ul class="grid items-start gap-6 md:grid-cols-2 md:gap-x-10 md:gap-y-8 lg:grid-cols-3">
       {
         safety.map((s) => (
-          <li class="grid grid-cols-[20px_minmax(0,1fr)] gap-x-3 gap-y-[3px] md:grid-cols-[22px_minmax(0,1fr)] md:gap-x-2.5 md:gap-y-2.5">
-            <Icon name={s.icon} size={22} class:list={['row-span-2 size-5 md:row-span-1 md:size-[22px] md:self-center', s.tone === 'gold' ? 'text-gold' : 'text-accent']} />
+          <li class="grid grid-cols-[20px_minmax(0,1fr)] content-start gap-x-3 gap-y-[3px] md:grid-cols-[22px_minmax(0,1fr)] md:gap-x-2.5 md:gap-y-2.5">
+            <Icon name={s.icon} size={22} class:list={['row-span-2 mt-0.5 size-5 md:row-span-1 md:mt-0 md:size-[22px] md:self-center', s.tone === 'gold' ? 'text-gold' : 'text-accent']} />
             <h3 class="font-head text-lg leading-[1.25] text-fg md:text-[22px]">{s.title}</h3>
             <p class="text-[15.5px] leading-[1.4] text-fg-2 md:col-span-2 md:text-[17px]">
               <Responsive copy={s.text} />

@@ -3,7 +3,7 @@ export const site = {
   url: 'https://gw2onmac.com',
   title: 'GW2 on Mac: Guild Wars 2 on Apple Silicon Macs',
   description:
-    "A free, open-source app for Apple Silicon Macs. GW2 on Mac installs Guild Wars 2 through Steam or ArenaNet's own installer, on a tuned Wine with Direct3D 11 straight to Metal.",
+    'A free, open-source macOS app to play Guild Wars 2 on Apple Silicon. Installs through Steam or ArenaNet with Metal graphics and no Rosetta.',
   author: 'Jan Drlý',
 };
 

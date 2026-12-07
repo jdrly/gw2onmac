@@ -1,6 +1,7 @@
 // The page copy, from docs/gw2onmac.pen. Where the mobile frame shortens a line, `short` holds
 // the mobile wording (shown below the md breakpoint, see .only-wide / .only-narrow in global.css).
 // Versions, dates, downloads and release notes come from GitHub (src/content.config.ts).
+import { links } from './site';
 
 export type IconName =
   | 'zap'
@@ -28,56 +29,59 @@ export const hero = {
   kicker: { text: 'A free, open-source app for Apple Silicon Macs', short: 'Free and open source, for Apple Silicon' },
   headline: 'Guild Wars 2, at home on your Mac.',
   lede: {
-    text: "GW2 on Mac installs the game through Steam or ArenaNet's own installer, on a tuned Wine with Direct3D 11 straight to Metal. Your account, your install, no tinkering.",
+    text: "Install and play Guild Wars 2 through Steam or ArenaNet's installer, with Metal graphics and no Rosetta. Your account, your install, no tinkering.",
     short:
-      "GW2 on Mac installs the game through Steam or ArenaNet's own installer, on a tuned Wine with Direct3D 11 straight to Metal.",
+      "Install and play Guild Wars 2 through Steam or ArenaNet's installer, with Metal graphics and no Rosetta.",
   },
 };
 
 export const features: { icon: IconName; title: string; text: Copy }[] = [
   {
     icon: 'zap',
-    title: 'Direct3D 11 straight to Metal',
-    text: { text: "My own build of DXMT draws the game through Metal 4, tuned for GW2's busy maps." },
+    title: 'DirectX 11 on Metal',
+    text: {
+      text: 'My custom build of DXMT translates DirectX 11 to Metal 4, tuned for Guild Wars 2.',
+      short: 'My custom DXMT build translates DirectX 11 to Metal 4 for Guild Wars 2.',
+    },
   },
   {
     icon: 'flame',
-    title: 'Tuned for crowds',
+    title: 'Tuned for busy crowds',
     text: {
-      text: "A tuned Wine for better performance in busy scenes like Lion's Arch and metas.",
-      short: 'A tuned Wine for better performance in busy scenes.',
+      text: "Custom Wine and FEX builds run without Rosetta and cut CPU overhead in Lion's Arch and meta events.",
+      short: 'Custom Wine and FEX builds cut CPU overhead in busy maps, with no Rosetta.',
     },
   },
   {
     icon: 'sparkles',
-    title: 'Fewer shader hitches',
+    title: 'Fewer shader stutters',
     text: {
-      text: 'The app remembers what your sessions built and prepares it before the game asks.',
-      short: 'The app prepares what your sessions built before the game asks.',
+      text: 'Preloads shaders from your past sessions in the background so maps hitch less.',
+      short: 'Preloads shaders from past sessions in the background.',
     },
   },
   {
     icon: 'type',
     title: 'Sharp text at 4K',
     text: {
-      text: "An optional larger interface drawn from the game's own crisp fonts.",
-      short: "An optional larger interface from the game's own fonts.",
+      text: "Optional larger UI and launcher scaling, using the game's own sharp fonts for 4K displays.",
+      short: "Optional larger UI and launcher scaling using the game's own fonts.",
     },
   },
   {
     icon: 'gamepad-2',
     title: 'Game Mode and Retina',
     text: {
-      text: "macOS gives the game priority in full screen, at your display's full resolution.",
-      short: "Priority in full screen, at your display's full resolution.",
+      text: "Activates macOS Game Mode in fullscreen and renders at your display's full Retina resolution.",
+      short: 'Activates macOS Game Mode in fullscreen at full Retina resolution.',
     },
   },
   {
     icon: 'file-text',
     title: 'Updates and logs',
     text: {
-      text: 'The app keeps itself current, and Collect Logs makes bug reports one click.',
-      short: 'Keeps itself current; Collect Logs makes bug reports one click.',
+      text: 'Automatic updates keep the app current, and Collect Logs bundles bug reports in one click.',
+      short: 'Automatic updates, plus one-click bug reports with Collect Logs.',
     },
   },
 ];
@@ -93,41 +97,57 @@ export const routes: { id: string; icon: IconName; title: string; sub: string; s
   {
     id: 'steam',
     icon: 'store',
-    title: 'Through Steam',
-    sub: 'For the Steam edition of Guild Wars 2.',
+    title: 'Steam',
+    sub: 'For Guild Wars 2 bought on Steam.',
     steps: [
-      { title: 'Download the .dmg', text: 'Drag GW2 on Mac to Applications and open it.', short: 'Download the .dmg, drag it to Applications' },
       {
-        title: 'Choose Steam, click Install',
-        text: "It sets up its engine, then downloads Steam's installer from Valve.",
-        short: 'Choose Steam, click Install',
+        title: 'Download the .dmg',
+        text: 'Drag GW2 on Mac to Applications and open it.',
+        short: 'Download the .dmg, drag to Applications',
       },
       {
-        title: 'Sign in, install the game',
-        text: 'Steam opens. Sign in and install Guild Wars 2. Your login stays in Steam.',
+        title: 'Choose Steam and click Install',
+        text: 'Sets up the engine and downloads Steam directly from Valve.',
+        short: 'Choose Steam and click Install',
+      },
+      {
+        title: 'Sign in and install the game',
+        text: 'Steam opens to the Guild Wars 2 page. Sign in and install it; your login stays in Steam.',
         short: 'Sign in to Steam and install the game',
       },
-      { title: 'Click Play', text: "Steam starts the game on GW2 on Mac's engine.", short: 'Click Play' },
+      {
+        title: 'Click Play',
+        text: 'Launches Guild Wars 2 through Steam. After your first sign-in, Steam runs in the background.',
+        short: 'Click Play',
+      },
     ],
   },
   {
     id: 'arenanet',
     icon: 'download',
-    title: "With ArenaNet's installer",
-    sub: 'For an account bought from ArenaNet.',
+    title: 'ArenaNet installer',
+    sub: 'For an account bought directly from ArenaNet.',
     steps: [
-      { title: 'Download the .dmg', text: 'Drag GW2 on Mac to Applications and open it.', short: 'Download the .dmg, drag it to Applications' },
+      {
+        title: 'Download the .dmg',
+        text: 'Drag GW2 on Mac to Applications and open it.',
+        short: 'Download the .dmg, drag to Applications',
+      },
       {
         title: 'Get the official installer',
-        text: 'Download Gw2Setup-64.exe from guildwars2.com.',
-        short: 'Get Gw2Setup-64.exe from guildwars2.com',
+        text: 'Download Gw2Setup-64.exe from ArenaNet using the link in the app.',
+        short: 'Download Gw2Setup-64.exe from ArenaNet',
       },
       {
-        title: 'Drop it in, click Install',
-        text: "GW2 on Mac runs ArenaNet's installer in its own bottle.",
-        short: 'Drop it in, click Install',
+        title: 'Drop it in and click Install',
+        text: "Verifies ArenaNet's signature, sets up the engine, and runs the installer.",
+        short: 'Drop it in and click Install',
       },
-      { title: 'Click Play', text: "Log in in ArenaNet's launcher, as on Windows.", short: 'Click Play and log in' },
+      {
+        title: 'Click Play',
+        text: "Opens ArenaNet's launcher so you can sign in and play, just like on Windows.",
+        short: 'Click Play and sign in',
+      },
     ],
   },
 ];
@@ -137,13 +157,14 @@ export const requirements: { label: string; value: Copy }[] = [
   { label: 'macOS', value: { text: '26.5 or later' } },
   { label: 'Rosetta', value: { text: 'Not needed' } },
   { label: 'Disk', value: { text: 'About 75 GB free for the game', short: 'About 75 GB free' } },
-  { label: 'Account', value: { text: 'Your own, Steam or ArenaNet', short: 'Steam or ArenaNet' } },
+  { label: 'Account', value: { text: 'Steam or ArenaNet' } },
 ];
 
-export const requirementsNote = 'Every game download comes from Valve or ArenaNet. GW2 on Mac hosts nothing of the game.';
+export const requirementsNote = 'Game files download directly from Valve or ArenaNet. GW2 on Mac never hosts them.';
 
 /** Under the requirements, on every width: the table is 0.2's */
-export const requirementsOlder = "That's for 0.2. On macOS 26.0 to 26.4, use the 0.1 download at the top instead. It needs Rosetta.";
+export const requirementsOlder =
+  'Requirements above are for 0.2. On macOS 26.0 to 26.4, use the 0.1 download at the top (requires Rosetta).';
 
 export const safety: { icon: IconName; tone: 'accent' | 'gold'; title: string; text: Copy }[] = [
   {
@@ -151,8 +172,8 @@ export const safety: { icon: IconName; tone: 'accent' | 'gold'; title: string; t
     tone: 'accent',
     title: 'Not a game mod',
     text: {
-      text: 'It runs the official game unchanged, on a compatibility layer like CrossOver or Proton. Nothing touches gameplay or network traffic.',
-      short: 'The official game runs unchanged, on a compatibility layer.',
+      text: 'Runs the official Windows game through a compatibility layer like CrossOver or Proton. Nothing touches gameplay or network traffic.',
+      short: 'Runs the official Windows game through a compatibility layer.',
     },
   },
   {
@@ -160,17 +181,17 @@ export const safety: { icon: IconName; tone: 'accent' | 'gold'; title: string; t
     tone: 'accent',
     title: 'Your account stays yours',
     text: {
-      text: 'You sign in to Steam or ArenaNet yourself. GW2 on Mac never sees your password, and Collect Logs leaves account data out.',
-      short: 'You sign in yourself; logs leave account data out.',
+      text: 'You sign in directly to Steam or ArenaNet. GW2 on Mac never sees your password, and Collect Logs strips account data.',
+      short: 'You sign in directly; Collect Logs strips account data.',
     },
   },
   {
     icon: 'triangle-alert',
     tone: 'gold',
-    title: 'One optional extra, off by default',
+    title: 'Optional addons, off by default',
     text: {
-      text: "The sharper-interface addon changes the game's memory. It's off until you turn it on and accept the warning.",
-      short: 'The interface addon is off until you accept its warning.',
+      text: 'Larger interface, arcdps, and ReShade stay off by default. Each asks you to confirm before turning on.',
+      short: 'Larger interface, arcdps, and ReShade stay off until you confirm.',
     },
   },
 ];
@@ -180,45 +201,51 @@ export const faq: { q: Copy; a: string[] }[] = [
   {
     q: { text: 'Does ArenaNet support this?' },
     a: [
-      "No. GW2 on Mac is an unofficial fan project. Please don't contact ArenaNet support about it; ask on Discord or GitHub instead.",
+      `No. GW2 on Mac is an unofficial fan project, not made or endorsed by ArenaNet or NCSOFT. Please don't contact ArenaNet support about it. Ask on <a href="${links.discord}">Discord</a> or open a <a href="${links.issues}">GitHub issue</a> instead.`,
     ],
   },
   {
-    q: { text: 'Which Macs and macOS versions?' },
+    q: { text: 'Which Macs and macOS versions are supported?', short: 'Which Macs and macOS versions?' },
     a: [
-      "0.2 needs a Mac with Apple Silicon (M1 or later) on macOS 26.5 or later. Intel Macs aren't supported.",
-      "0.2 doesn't need Rosetta. Wine and DXMT run as Apple Silicon code, and FEX translates the game's and Steam's Intel code inside Wine.",
-      "On macOS 26.0 to 26.4, use the 0.1 download at the top. It runs under Rosetta. An installed 0.1 keeps working there as it is, but it gets no update.",
+      "GW2 on Mac 0.2 requires an Apple Silicon Mac (M1 or later) on macOS 26.5 or later. Intel Macs aren't supported.",
+      "0.2 doesn't require Rosetta. Wine and DXMT run natively on Apple Silicon, while FEX translates the x86 code for Guild Wars 2 and Steam.",
+      "On macOS 26.0 to 26.4, use the 0.1 download at the top of the page. It runs through Rosetta and keeps working there, though it won't update to 0.2.",
     ],
   },
   {
-    q: { text: 'How fast is it?' },
+    q: { text: 'How well does it run?' },
     a: [
-      "It depends on the scene. In big crowds, like Lion's Arch or a busy meta, the limit is usually the game's own main thread, whose Intel code FEX translates, so a faster GPU doesn't help much there.",
-      "I don't give FPS numbers: they change too much from one Mac and one scene to the next.",
+      "It depends on your Mac and the map. In crowded areas like Lion's Arch or large meta events, performance is usually limited by the game's main CPU thread (translated by FEX), so a faster GPU helps less there than in quieter zones.",
+      "I don't publish FPS numbers because they vary too much across Macs, settings, and maps.",
     ],
   },
   {
-    q: { text: 'Can I use arcdps or other addons?' },
+    q: { text: 'Can I use arcdps, ReShade, or other addons?', short: 'Can I use arcdps or other addons?' },
     a: [
-      "Settings › Interface has two switches, off by default: arcdps and ReShade. Each asks first, then downloads the addon. Both can be on at once, and ReShade then loads arcdps itself. I've played on 0.2's engine with ReShade and arcdps on together.",
-      "ReShade's presets, shaders and screenshots live outside the game, in <code>~/Library/Application Support/GW2 on Mac arm64/ReShade</code>. Drop a preset or a zip on the Settings window to add it.",
-      "Other addons that install as a <code>d3d11.dll</code> next to the game load first and pass its calls on to GW2 on Mac's Direct3D 11. I haven't tested the Nexus loader. Blish HUD isn't supported yet.",
+      'Yes. Open Settings › Interface to turn on arcdps or ReShade (both are off by default). Each asks for confirmation, then downloads from its official site. You can use both together, with ReShade chaining into arcdps.',
+      'ReShade presets, shaders, and screenshots are stored outside the game folder in <code>~/Library/Application Support/GW2 on Mac arm64/ReShade</code>. Drag a preset or zip onto Settings, or click Add preset or shaders… to import it.',
+      "Other addons that install as <code>d3d11.dll</code> next to the game load first and pass graphics calls through to DXMT. I haven't tested Nexus, and Blish HUD isn't supported yet.",
     ],
   },
   {
-    q: { text: 'I play on GW2 on Mac 0.1. What does the update do?', short: 'What does the update from 0.1 do?' },
+    q: { text: 'Can I reuse an existing install from CrossOver or Whisky?', short: 'Can I reuse an existing install?' },
     a: [
-      "On macOS 26.5 or later, 0.1 offers 0.2 as an update. At its first start 0.2 moves your install over by itself: a new bottle on the new engine, then Steam's folder with your login and the game, or on ArenaNet's route the game's folder. The game's settings, arcdps and ReShade come along. The move is a rename on the same disk, so it needs no room for a second copy and the game doesn't download again. If 0.1's game is on another disk, the move stops before it changes anything and says why.",
-      "Some installs don't move by themselves, such as one where a 0.2 test build is already installed, or a game in a Steam library outside 0.1's bottle. The window's card Game files I already have brings that game over, with Choose folder… for a library elsewhere.",
-      "After the move the game lives in 0.2. To go back, choose Rollback to 0.1.4 in Settings › Troubleshooting. It moves the game back to 0.1's folder and offers <a href=\"https://github.com/jdrly/gw2-on-mac/releases/download/v0.1.4/GW2-on-Mac-0.1.4.dmg\">0.1.4's DMG</a>: quit GW2 on Mac and drag 0.1.4 over it. 0.1's folders stay until you delete them, and once they're gone, so is the way back.",
+      'Yes. Pick Game files I already have in the app to copy an existing install from CrossOver, Whisky, Kegworks, Porting Kit, Heroic, or another wrapper instead of downloading 75 GB again. You can also pick any folder with Choose folder…, and your original files stay untouched.',
+    ],
+  },
+  {
+    q: { text: 'How does updating from GW2 on Mac 0.1 work?', short: 'How does updating from 0.1 work?' },
+    a: [
+      "On macOS 26.5 or later, 0.1 offers 0.2 as an automatic update. On first launch, 0.2 sets up the new engine and moves your game, settings, arcdps, and ReShade over automatically. Because it renames the folder on the same disk, it needs no extra space and doesn't redownload the game. If your 0.1 install is on another disk, the app stops before changing anything and explains why.",
+      "If you kept the game in a separate Steam library outside 0.1's folder, use Game files I already have and Choose folder… to bring it over.",
+      'To go back to 0.1 later, choose Rollback to 0.1.4 in Settings › Troubleshooting. It moves your game back and gives you <a href="https://github.com/jdrly/gw2-on-mac/releases/download/v0.1.4/GW2-on-Mac-0.1.4.dmg">the 0.1.4 download</a> to drag over GW2 on Mac in Applications. Your old 0.1 folders stay intact until you delete them yourself.',
     ],
   },
   {
     q: { text: 'What happens to my game when I uninstall?', short: 'What happens when I uninstall?' },
     a: [
-      "Uninstall removes the app's bottle, and the game files in it go too. To play again later, you'd download the game again. Your account and characters are on ArenaNet's servers and aren't touched.",
-      "After the update from 0.1, Uninstall refuses while the moved game is in the bottle, since that's its only copy. Choose Rollback to 0.1.4 first.",
+      "Uninstalling removes the engine, caches, and local game files, so you'll need to download Guild Wars 2 again if you reinstall later. Your account, characters, and progress live on ArenaNet's servers and aren't affected.",
+      "If you updated from 0.1, Uninstall won't delete the moved game while it's your only copy. Use Rollback to 0.1.4 in Settings › Troubleshooting first.",
     ],
   },
 ];
